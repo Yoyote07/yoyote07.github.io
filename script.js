@@ -89,6 +89,18 @@ const EN = {
   'contact.text': 'The best way to reach me is Discord.',
   'copy.title': 'Copy',
   'copy.aria': 'Copy Discord username',
+  'profile.title': 'Open my Discord profile',
+  'profile.aria': 'Open my Discord profile (new tab)',
+  'svc.label': 'What I offer',
+  'svc.title': 'What I can <em>do for you</em>.',
+  'svc.create': 'Server creation',
+  'svc.create.d': 'A server designed from scratch or completely rethought: channels, categories, rules and atmosphere tailored to your community.',
+  'svc.roles': 'Roles &amp; permissions',
+  'svc.roles.d': 'A clear structure: who sees what, who can do what. Easy to manage, with no loopholes.',
+  'svc.mod': 'Moderation',
+  'svc.mod.d': 'A moderation team, rules and processes to keep the space healthy and welcoming.',
+  'svc.support': 'Support &amp; tickets',
+  'svc.support.d': 'A ticket system and request tracking, so every member gets an answer.',
 };
 
 (function () {
@@ -243,6 +255,29 @@ const EN = {
   update();
 })();
 
+// ── Compteurs « À propos » ──────────────────────
+// Les chiffres défilent de 0 à leur valeur la première fois que la section apparaît
+(function () {
+  const grid = document.querySelector('.stats-grid');
+  if (!grid || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const nums = [...grid.querySelectorAll('.count')];
+  // La valeur visée est relue à chaque image : le nombre de membres en direct peut arriver pendant l'animation
+  nums.forEach(el => { if (!el.dataset.target) el.dataset.target = el.textContent; el.textContent = '0'; });
+  const obs = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    obs.disconnect();
+    const start = performance.now(), ms = 1400;
+    (function frame(t) {
+      const p = Math.min((t - start) / ms, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      nums.forEach(el => { el.textContent = Math.round(parseInt(el.dataset.target, 10) * eased); });
+      if (p < 1) requestAnimationFrame(frame);
+    })(start);
+  }, { threshold: 0.4 });
+  obs.observe(grid);
+})();
+
 // ── Card mouse-glow ─────────────────────────────
 // Suit la souris à l'intérieur de chaque carte et injecte la position en CSS var
 (function () {
@@ -393,7 +428,11 @@ document.getElementById('copy-btn').addEventListener('click', e => copyDiscord(e
     .catch(() => {});
   let shown = null;
   function show() {
-    if (shown !== null) document.querySelectorAll('.wazalis-count').forEach(el => { el.textContent = shown; });
+    if (shown === null) return;
+    document.querySelectorAll('.wazalis-count').forEach(el => {
+      if (el.dataset.target !== undefined) el.dataset.target = shown; // compteur animé : il ira jusqu'à cette valeur
+      el.textContent = shown;
+    });
   }
   langHooks.push(show); // le changement de langue réécrit les textes qui contiennent le chiffre
 })();
@@ -428,7 +467,7 @@ document.getElementById('copy-btn').addEventListener('click', e => copyDiscord(e
   function renderSpotify() {
     const sp = data.listening_to_spotify && data.spotify;
     if (!spotify) return;
-    if (!sp || !sp.song) { spotify.hidden = true; spotify.textContent = ''; return; }
+    if (!sp || !sp.song) { spotify.hidden = true; spotify.textContent = ''; progress = null; return; }
     spotify.textContent = '';
     if (typeof sp.album_art_url === 'string' && sp.album_art_url.startsWith('https://i.scdn.co/')) {
       const img = document.createElement('img');
@@ -447,9 +486,35 @@ document.getElementById('copy-btn').addEventListener('click', e => copyDiscord(e
     song.className = 'spotify-song';
     song.textContent = sp.song + (sp.artist ? ' — ' + sp.artist.replace(/;/g, ',') : '');
     txt.append(lbl, song);
+    const ts = sp.timestamps || {};
+    if (ts.start > 0 && ts.end > ts.start) {
+      const bar = document.createElement('div');
+      bar.className = 'spotify-bar';
+      bar.setAttribute('aria-hidden', 'true');
+      const fill = document.createElement('span');
+      bar.appendChild(fill);
+      const time = document.createElement('span');
+      time.className = 'spotify-time';
+      time.setAttribute('aria-hidden', 'true');
+      txt.append(bar, time);
+      progress = { start: ts.start, end: ts.end, fill, time };
+      tick();
+    } else progress = null;
     spotify.appendChild(txt);
     spotify.hidden = false;
   }
+
+  // Avancement du morceau, recalculé chaque seconde à partir des horodatages Spotify
+  let progress = null;
+  const mmss = ms => { const t = Math.max(0, Math.round(ms / 1000)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  function tick() {
+    if (!progress) return;
+    const total = progress.end - progress.start;
+    const done = Math.min(Math.max(Date.now() - progress.start, 0), total);
+    progress.fill.style.transform = 'scaleX(' + (done / total) + ')';
+    progress.time.textContent = mmss(done) + ' / ' + mmss(total);
+  }
+  setInterval(() => { if (!document.hidden) tick(); }, 1000);
 
   function renderAvatar() {
     const u = data.discord_user || {};
@@ -467,15 +532,52 @@ document.getElementById('copy-btn').addEventListener('click', e => copyDiscord(e
     icon.classList.add('has-avatar');
   }
 
-  function load() {
-    fetch('https://api.lanyard.rest/v1/users/' + encodeURIComponent(CONFIG.discordUserId))
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(json => { data = json.data; render(); renderAvatar(); })
-      .catch(() => {});
+  function update(d) {
+    if (!d || typeof d !== 'object') return;
+    data = d;
+    render();
+    renderAvatar();
+  }
+
+  // Temps réel : WebSocket Lanyard (mise à jour dès que le statut ou le morceau change).
+  // En cas d'échec répété, on repasse à une simple requête toutes les 30 secondes.
+  let polling = null, failures = 0;
+  const load = () => fetch('https://api.lanyard.rest/v1/users/' + encodeURIComponent(CONFIG.discordUserId))
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(json => update(json.data))
+    .catch(() => {});
+  function poll() {
+    if (polling) return;
+    load();
+    polling = setInterval(() => { if (!document.hidden) load(); }, 30000);
+  }
+  function connect() {
+    if (!('WebSocket' in window)) return poll();
+    let ws, beat = null, live = false;
+    try { ws = new WebSocket('wss://api.lanyard.rest/socket'); } catch (e) { return poll(); }
+    ws.addEventListener('message', e => {
+      let msg;
+      try { msg = JSON.parse(e.data); } catch (err) { return; }
+      if (msg.op === 1 && msg.d && msg.d.heartbeat_interval) {        // Hello : on s'abonne et on garde la connexion en vie
+        ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: CONFIG.discordUserId } }));
+        clearInterval(beat);
+        beat = setInterval(() => { if (ws.readyState === 1) ws.send(JSON.stringify({ op: 3 })); }, msg.d.heartbeat_interval);
+      } else if (msg.op === 0 && (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE')) {
+        live = true;
+        failures = 0;
+        update(msg.d);
+      }
+    });
+    ws.addEventListener('close', () => {
+      clearInterval(beat);
+      if (!live) failures++;
+      if (failures >= 3) poll();
+      else setTimeout(connect, live ? 2000 : 5000); // reconnexion
+    });
   }
   langHooks.push(render);
-  load();
-  setInterval(() => { if (!document.hidden) load(); }, 30000);
+  load();    // affichage immédiat, même si le WebSocket est bloqué par le réseau du visiteur
+  connect();
 })();
 
 // ── Easter egg ──────────────────────────────────

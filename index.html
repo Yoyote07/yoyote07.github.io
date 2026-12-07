@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self'; font-src 'self'; img-src 'self' https://cdn.discordapp.com https://i.scdn.co; connect-src https://discord.com https://api.lanyard.rest; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self'; font-src 'self'; img-src 'self' https://cdn.discordapp.com https://i.scdn.co; connect-src 'self' https://discord.com https://api.lanyard.rest wss://api.lanyard.rest; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yoyote</title>
@@ -33,7 +33,7 @@
   }
   </script>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=72c10f45e2" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -123,15 +123,15 @@
           </div>
           <div class="stats-grid fade-up">
             <div class="stat">
-              <div class="stat-val">6<span class="acc">+</span></div>
+              <div class="stat-val"><span class="count">6</span><span class="acc">+</span></div>
               <div class="stat-lbl" data-i18n="stat.communities">Communautés actives</div>
             </div>
             <div class="stat">
-              <div class="stat-val"><span class="wazalis-count">530</span><span class="acc">+</span></div>
+              <div class="stat-val"><span class="wazalis-count count">530</span><span class="acc">+</span></div>
               <div class="stat-lbl" data-i18n="stat.members">Membres sur Wazalis</div>
             </div>
             <div class="stat">
-              <div class="stat-val">2</div>
+              <div class="stat-val"><span class="count">2</span></div>
               <div class="stat-lbl" data-i18n="stat.founded">Projets fondés</div>
             </div>
             <div class="stat">
@@ -229,6 +229,35 @@
       </div>
     </section>
 
+    <section class="section" id="services">
+      <div class="container">
+        <p class="label fade-up" data-i18n="svc.label">Ce que je propose</p>
+        <h2 class="section-title fade-up" data-i18n="svc.title">Ce que je peux <em>faire pour toi</em>.</h2>
+        <div class="services-grid">
+          <article class="card service fade-up">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+            <h3 class="card-title" data-i18n="svc.create">Création de serveur</h3>
+            <p class="card-desc" data-i18n="svc.create.d">Un serveur conçu de zéro ou entièrement repensé : salons, catégories, règles et ambiance adaptés à ta communauté.</p>
+          </article>
+          <article class="card service fade-up">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg></span>
+            <h3 class="card-title" data-i18n="svc.roles">Rôles &amp; permissions</h3>
+            <p class="card-desc" data-i18n="svc.roles.d">Une structure claire : qui voit quoi, qui peut faire quoi. Simple à gérer, sans failles.</p>
+          </article>
+          <article class="card service fade-up">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg></span>
+            <h3 class="card-title" data-i18n="svc.mod">Modération</h3>
+            <p class="card-desc" data-i18n="svc.mod.d">Une équipe de modération, des règles et des façons de faire pour garder un espace sain et bienveillant.</p>
+          </article>
+          <article class="card service fade-up">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m4.93 4.93 4.24 4.24" /><path d="m14.83 9.17 4.24-4.24" /><path d="m14.83 14.83 4.24 4.24" /><path d="m9.17 14.83-4.24 4.24" /><circle cx="12" cy="12" r="4" /></svg></span>
+            <h3 class="card-title" data-i18n="svc.support">Support &amp; tickets</h3>
+            <p class="card-desc" data-i18n="svc.support.d">Un système de tickets et un suivi des demandes, pour que chaque membre obtienne une réponse.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-contact" id="contact">
       <div class="container">
         <p class="label fade-up">Contact</p>
@@ -246,6 +275,9 @@
               <div class="contact-spotify" id="discord-spotify" hidden></div>
             </div>
             <span class="copy-toast" id="copy-toast" role="status" aria-live="polite"></span>
+            <a class="copy-btn" id="profile-btn" href="https://discord.com/users/919615768499478548" target="_blank" rel="noopener noreferrer" title="Ouvrir mon profil Discord" aria-label="Ouvrir mon profil Discord (nouvel onglet)" data-i18n-title="profile.title" data-i18n-aria="profile.aria">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+            </a>
             <button type="button" class="copy-btn" id="copy-btn" title="Copier" aria-label="Copier le pseudo Discord" data-i18n-title="copy.title" data-i18n-aria="copy.aria">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
             </button>
@@ -263,6 +295,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=ab3a167933" defer></script>
 </body>
 </html>
