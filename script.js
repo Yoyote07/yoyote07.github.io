@@ -3,7 +3,7 @@
 // ── Réglages ────────────────────────────────────
 // Laisser vide pour désactiver la fonction correspondante
 const CONFIG = {
-  wazalisInvite: '', // code d'une invitation permanente de Wazalis (discord.gg/XXXX → 'XXXX')
+  wazalisInvite: 'wazalis-1349854000735850617', // code d'une invitation permanente de Wazalis (discord.gg/XXXX → 'XXXX')
   discordUserId: '', // identifiant Discord, pour afficher le statut via Lanyard
   goatcounter:   '', // nom du site GoatCounter (XXXX.goatcounter.com → 'XXXX')
 };
