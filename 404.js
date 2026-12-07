@@ -10,13 +10,13 @@ const tr = (fr, en) => (lang === 'en' ? en : fr);
 if (lang === 'en') {
   const EN = {
     title: 'Page not found<span class="dot-acc">.</span>',
-    desc: "This link doesn't lead anywhere — it may have been moved or never existed.",
+    desc: "This link doesn't lead anywhere. It may have been moved or never existed.",
     home: 'Back to home',
     contact: 'Contact me',
   };
   document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = EN[el.dataset.i18n]; });
   document.documentElement.lang = 'en';
-  document.title = 'Page not found — Yoyote';
+  document.title = 'Page not found · Yoyote';
 }
 
 // ── 404 en particules ───────────────────────────
