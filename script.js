@@ -89,6 +89,7 @@ const EN = {
   'contact.text': 'The best way to reach me is Discord.',
   'copy.title': 'Copy',
   'copy.aria': 'Copy Discord username',
+  'rights': 'All rights reserved.',
   'profile.title': 'Open my Discord profile',
   'profile.aria': 'Open my Discord profile (new tab)',
   'svc.label': 'What I offer',
