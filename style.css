@@ -300,10 +300,14 @@ main, .section, .hero { background: transparent; }
 .spotify-label { font-size: .68rem; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
 .spotify-song { font-size: .8rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .contact-info { min-width: 0; }
+.spotify-bar { display: block; height: 3px; margin-top: .4rem; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
+.spotify-bar span { display: block; height: 100%; background: var(--acc); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1s linear; }
+.spotify-time { font-size: .65rem; color: var(--muted); margin-top: .25rem; font-variant-numeric: tabular-nums; }
 .contact-label { font-size: .72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .2rem; }
 .contact-value { font-size: .95rem; font-weight: 500; color: var(--text); }
 .copy-btn { margin-left: auto; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: none; border: 1px solid var(--border); color: var(--muted); cursor: pointer; transition: all .2s; flex-shrink: 0; }
 .copy-btn svg { width: 14px; height: 14px; }
+.copy-btn + .copy-btn { margin-left: .5rem; }
 .copy-btn:hover { color: var(--acc); border-color: rgba(249,115,22,.35); background: var(--acc-dim); }
 .copy-btn:focus-visible, .btn:focus-visible, .nav-toggle:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .copy-toast {
@@ -395,6 +399,12 @@ a:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-rad
   letter-spacing: -0.06em; line-height: 1; color: var(--text);
 }
 .err-hint { position: relative; z-index: 2; font-size: .78rem; color: var(--muted); min-height: 1.2em; margin-top: .4rem; }
+
+/* ── SERVICES ── */
+.services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+.service .card-icon { margin-bottom: 1.1rem; }
+.service .card-desc { margin-bottom: 0; }
+@media (max-width:700px) { .services-grid { grid-template-columns: 1fr; } }
 
 /* ── CAROUSEL ── */
 .carousel-wrap {
