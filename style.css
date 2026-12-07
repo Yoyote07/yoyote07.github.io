@@ -318,6 +318,32 @@ main, .section, .hero { background: transparent; }
   .section-title { font-size:clamp(1.6rem,7vw,2rem); }
 }
 
+/* ── BARRE DE PROGRESSION ── */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 101;
+  background: var(--acc); transform-origin: 0 50%; transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* ── STATUT DISCORD ── */
+.contact-status { display: flex; align-items: center; gap: .4rem; font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+.contact-status[hidden] { display: none; }
+.contact-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6b7280; flex-shrink: 0; }
+.contact-status[data-status="online"]::before { background: #22c55e; }
+.contact-status[data-status="idle"]::before   { background: #eab308; }
+.contact-status[data-status="dnd"]::before    { background: #ef4444; }
+
+/* ── EASTER EGG ── */
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 200; pointer-events: none; }
+.secret-toast {
+  position: fixed; left: 50%; bottom: 2rem; z-index: 201;
+  transform: translate(-50%, 1rem); opacity: 0;
+  background: var(--acc); color: #0a0a0a; font-weight: 600; font-size: .9rem;
+  padding: .6rem 1.1rem; border-radius: 10px; pointer-events: none;
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+.secret-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
 /* ── PAGE 404 ── */
 .err-404 { width: min(560px, 100%); margin-bottom: 1.5rem; }
 .err-404 { position: relative; }
@@ -385,6 +411,19 @@ main, .section, .hero { background: transparent; }
 .carousel-hold .carousel-inner { animation-play-state: paused; }
 @media (pointer: coarse) { .carousel-controls { display: none; } }
 
+/* Points : seulement en défilement manuel (doigt ou animations réduites) */
+.carousel-dots { display: none; justify-content: center; gap: .25rem; margin-top: .25rem; }
+.carousel-dot {
+  width: 24px; height: 24px; padding: 0; border: none; background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.carousel-dot::before {
+  content: ""; width: 7px; height: 7px; border-radius: 4px; background: rgba(255,255,255,.2);
+  transition: width .25s var(--ease), background .25s var(--ease);
+}
+.carousel-dot.on::before { width: 20px; background: var(--acc); }
+.carousel-dot:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; border-radius: 6px; }
+
 /* Les cartes dans le carousel ont une largeur fixe */
 .carousel-inner .card {
   width: 300px;
@@ -404,6 +443,7 @@ main, .section, .hero { background: transparent; }
     scrollbar-color: rgba(249,115,22,.35) transparent;
   }
   .carousel-inner .card { scroll-snap-align: start; }
+  .carousel-dots { display: flex; }
 }
 @media (max-width:600px) {
   .carousel-inner .card { width: min(300px, 82vw); }

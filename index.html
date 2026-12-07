@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self'; font-src 'self'; img-src 'self' https://*.goatcounter.com; connect-src https://discord.com https://api.lanyard.rest; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yoyote</title>
@@ -38,6 +38,8 @@
 </head>
 <body>
 
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <div class="bg-lights" aria-hidden="true">
     <div class="bg-light l1"></div>
     <div class="bg-light l2"></div>
@@ -52,7 +54,7 @@
         <li><a href="#projects" data-section="projects">Projets</a></li>
         <li><a href="#contact" data-section="contact">Contact</a></li>
       </ul>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span>
       </button>
     </div>
@@ -120,7 +122,7 @@
               <div class="stat-lbl">Communautés actives</div>
             </div>
             <div class="stat">
-              <div class="stat-val">620<span class="acc">+</span></div>
+              <div class="stat-val"><span class="wazalis-count">620</span><span class="acc">+</span></div>
               <div class="stat-lbl">Membres sur Wazalis</div>
             </div>
             <div class="stat">
@@ -142,10 +144,10 @@
         <div class="projects-head">
           <h2 class="section-title fade-up">Ce sur quoi je <em>travaille</em>.</h2>
           <div class="carousel-controls fade-up">
-            <button class="carousel-btn" id="carousel-prev" aria-label="Projet précédent" aria-controls="carousel-track">
+            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Projet précédent" aria-controls="carousel-track">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
-            <button class="carousel-btn" id="carousel-next" aria-label="Projet suivant" aria-controls="carousel-track">
+            <button type="button" class="carousel-btn" id="carousel-next" aria-label="Projet suivant" aria-controls="carousel-track">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           </div>
@@ -160,8 +162,8 @@
                   <span class="role-badge role-founder">Fondateur</span>
                 </div>
                 <h3 class="card-title">Wazalis</h3>
-                <p class="card-desc">Serveur communautaire chill que j'ai créé de zéro. 620+ membres, une ambiance bienveillante et un espace où chacun trouve sa place.</p>
-                <div class="card-tags"><span>Discord</span><span>620+ membres</span><span>Communauté</span></div>
+                <p class="card-desc">Serveur communautaire chill que j'ai créé de zéro. <span class="wazalis-count">620</span>+ membres, une ambiance bienveillante et un espace où chacun trouve sa place.</p>
+                <div class="card-tags"><span>Discord</span><span><span class="wazalis-count">620</span>+ membres</span><span>Communauté</span></div>
               </article>
 
               <article class="card">
@@ -217,6 +219,7 @@
             </div>
           </div>
         </div>
+        <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Choisir un projet"></div>
       </div>
     </section>
 
@@ -233,9 +236,10 @@
             <div class="contact-info">
               <div class="contact-label">Discord</div>
               <div class="contact-value">yoyote</div>
+              <div class="contact-status" id="discord-status" hidden></div>
             </div>
             <span class="copy-toast" id="copy-toast" role="status" aria-live="polite"></span>
-            <button class="copy-btn" id="copy-btn" title="Copier" aria-label="Copier le pseudo Discord">
+            <button type="button" class="copy-btn" id="copy-btn" title="Copier" aria-label="Copier le pseudo Discord">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
             </button>
           </div>
