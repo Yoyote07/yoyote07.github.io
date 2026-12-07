@@ -201,5 +201,7 @@ function copyDiscord(btn) {
   }
 }
 
+document.getElementById('copy-btn').addEventListener('click', e => copyDiscord(e.currentTarget));
+
 // ── Footer year ─────────────────────────────────
 document.getElementById('year').textContent = new Date().getFullYear();

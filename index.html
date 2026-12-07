@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yoyote</title>
   <meta name="description" content="Yoyote — Fondateur de projets Discord et membre du staff (administration, modération) sur plusieurs communautés." />
@@ -30,9 +32,7 @@
     "knowsAbout": ["Discord", "Administration", "Modération", "Gestion de communauté"]
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -235,7 +235,7 @@
               <div class="contact-value">yoyote</div>
             </div>
             <span class="copy-toast" id="copy-toast" role="status" aria-live="polite"></span>
-            <button class="copy-btn" onclick="copyDiscord(this)" title="Copier" aria-label="Copier le pseudo Discord">
+            <button class="copy-btn" id="copy-btn" title="Copier" aria-label="Copier le pseudo Discord">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
             </button>
           </div>

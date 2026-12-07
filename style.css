@@ -1,3 +1,13 @@
+/* ── POLICE ── */
+/* Inter hébergée sur le site (licence : fonts/LICENSE-Inter.txt) : aucune requête vers Google */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/inter-latin.woff2') format('woff2');
+}
+
 /* ── RESET ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
