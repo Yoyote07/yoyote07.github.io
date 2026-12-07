@@ -1,5 +1,24 @@
 'use strict';
 
+// ── Langue ──────────────────────────────────────
+// Même choix que sur l'accueil (bouton FR / EN, mémorisé), ou ?lang=en dans l'adresse
+let lang = 'fr';
+try { lang = localStorage.getItem('lang') === 'en' ? 'en' : 'fr'; } catch (e) { /* stockage indisponible */ }
+const q = new URLSearchParams(location.search).get('lang');
+if (q === 'en' || q === 'fr') lang = q;
+const tr = (fr, en) => (lang === 'en' ? en : fr);
+if (lang === 'en') {
+  const EN = {
+    title: 'Page not found<span class="dot-acc">.</span>',
+    desc: "This link doesn't lead anywhere — it may have been moved or never existed.",
+    home: 'Back to home',
+    contact: 'Contact me',
+  };
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = EN[el.dataset.i18n]; });
+  document.documentElement.lang = 'en';
+  document.title = 'Page not found — Yoyote';
+}
+
 // ── 404 en particules ───────────────────────────
 // Le « 404 » est fait de points qui s'assemblent au chargement, fuient la souris
 // (ou le doigt) et reviennent en place ; un clic les fait exploser.
@@ -124,6 +143,6 @@
     box.classList.add('live');
     lastW = box.clientWidth;
     build();
-    if (hint && !still) hint.textContent = touch ? 'Touche-le pour le faire exploser.' : 'Passe la souris dessus, ou clique.';
+    if (hint && !still) hint.textContent = touch ? tr('Touche-le pour le faire exploser.', 'Tap it to make it explode.') : tr('Passe la souris dessus, ou clique.', 'Hover over it, or click.');
   });
 })();

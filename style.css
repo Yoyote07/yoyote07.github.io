@@ -89,6 +89,14 @@ body {
 }
 .nav-links a:hover, .nav-links a.active { color: var(--text); }
 .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-actions { display: flex; align-items: center; gap: 1rem; }
+.lang-toggle {
+  font: inherit; font-size: .72rem; font-weight: 600; letter-spacing: .06em;
+  color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 6px;
+  padding: .3rem .55rem; cursor: pointer; transition: color .2s, border-color .2s;
+}
+.lang-toggle:hover { color: var(--text); border-color: rgba(255,255,255,.14); }
+.lang-toggle:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .nav-toggle {
   display: none; flex-direction: column; gap: 5px;
   background: none; border: none; cursor: pointer; padding: 4px;
@@ -277,6 +285,21 @@ main, .section, .hero { background: transparent; }
 .contact-card:hover { border-color: var(--border-h); }
 .contact-icon { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: var(--acc-dim); border-radius: 10px; color: var(--acc); flex-shrink: 0; }
 .contact-icon svg { width: 20px; height: 20px; }
+/* Photo de profil Discord (Lanyard) : le logo Discord passe en petit badge */
+.contact-icon.has-avatar { position: relative; background: none; }
+.contact-icon.has-avatar img { width: 42px; height: 42px; border-radius: 50%; display: block; }
+.contact-icon.has-avatar svg {
+  position: absolute; right: -4px; bottom: -4px; width: 18px; height: 18px; padding: 3px;
+  background: var(--acc); color: #0a0a0a; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface);
+}
+/* Morceau Spotify en cours */
+.contact-spotify { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; }
+.contact-spotify[hidden] { display: none; }
+.spotify-art { width: 36px; height: 36px; border-radius: 6px; flex-shrink: 0; }
+.spotify-text { display: flex; flex-direction: column; min-width: 0; }
+.spotify-label { font-size: .68rem; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+.spotify-song { font-size: .8rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.contact-info { min-width: 0; }
 .contact-label { font-size: .72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .2rem; }
 .contact-value { font-size: .95rem; font-weight: 500; color: var(--text); }
 .copy-btn { margin-left: auto; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: none; border: 1px solid var(--border); color: var(--muted); cursor: pointer; transition: all .2s; flex-shrink: 0; }
@@ -323,6 +346,18 @@ main, .section, .hero { background: transparent; }
   .footer-inner { flex-direction:column; text-align:center; }
   .section-title { font-size:clamp(1.6rem,7vw,2rem); }
 }
+
+/* ── ACCESSIBILITÉ CLAVIER ── */
+.skip-link {
+  position: fixed; top: .75rem; left: .75rem; z-index: 300;
+  background: var(--acc); color: #0a0a0a; font-weight: 600; font-size: .85rem;
+  padding: .55rem .9rem; border-radius: 8px; text-decoration: none;
+  transform: translateY(-200%); transition: transform .2s var(--ease);
+}
+.skip-link:focus { transform: none; }
+main:focus { outline: none; }
+a:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 4px; }
+.carousel-track:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; border-radius: 12px; }
 
 /* ── BARRE DE PROGRESSION ── */
 .scroll-progress {
