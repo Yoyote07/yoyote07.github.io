@@ -5,7 +5,6 @@
 const CONFIG = {
   wazalisInvite: 'wazalis-1349854000735850617', // code d'une invitation permanente de Wazalis (discord.gg/XXXX → 'XXXX')
   discordUserId: '919615768499478548', // identifiant Discord, pour afficher le statut via Lanyard
-  goatcounter:   '', // nom du site GoatCounter (XXXX.goatcounter.com → 'XXXX')
 };
 
 // ── Typed name ──────────────────────────────────
@@ -35,6 +34,107 @@ const CONFIG = {
   clone.removeAttribute('id');
   clone.setAttribute('aria-hidden', 'true');
   inner.parentElement.appendChild(clone);
+})();
+
+// ── Langue (FR / EN) ────────────────────────────
+// La page est écrite en français ; les textes anglais sont ici, reliés par data-i18n.
+// Langue : ?lang=en|fr dans l'adresse, sinon le dernier choix du visiteur, sinon français.
+let lang = 'fr';
+const tr = (fr, en) => (lang === 'en' ? en : fr);
+const langHooks = []; // rappelées après chaque changement de langue
+
+// Textes anglais (HTML écrit ici, jamais venu de l'extérieur)
+const EN = {
+  'meta.desc': 'Yoyote — Discord project founder and staff member (administration, moderation) across several communities.',
+  'nav.about': 'About',
+  'nav.projects': 'Projects',
+  'hero.badge': 'Available for collaboration',
+  'hero.sub': 'Founder <span class="sep">·</span> Staff on Discord projects',
+  'hero.desc': 'I create, structure and run Discord communities.<br class="br-d" /> From designing the server to managing members day to day.',
+  'hero.cta.projects': 'My projects',
+  'hero.cta.contact': 'Contact me',
+  'about.title': 'Communities built to <em>last</em>.',
+  'about.p1': "I've been involved in the Discord world for several years — founding my own servers, joining existing teams as an admin or moderator, and helping streamers manage their Twitch communities.",
+  'about.p2': 'My approach: put people first. You can feel a good community from the very first message.',
+  'about.cta': "Let's work together →",
+  'stat.communities': 'Active communities',
+  'stat.members': 'Members on Wazalis',
+  'stat.founded': 'Projects founded',
+  'stat.tickets': 'Tickets handled',
+  'projects.title': "What I'm <em>working on</em>.",
+  'carousel.prev': 'Previous project',
+  'carousel.next': 'Next project',
+  'carousel.dots': 'Choose a project',
+  'carousel.list': 'Project list',
+  'skip': 'Skip to content',
+  'role.founder': 'Founder',
+  'role.admin': 'Administrator',
+  'role.mod': 'Moderator',
+  'role.modsupport': 'Moderator · Support',
+  'card.wazalis': 'A chill community server I built from scratch. <span class="wazalis-count">530</span>+ members, a friendly atmosphere and a place where everyone fits in.',
+  'card.nexy': "A project I founded. I lead communication with users, gather feedback and look after the project's image within the community.",
+  'card.lspdfr': 'Staff member in a community dedicated to the LSPDFR mod for GTA V. Handling support tickets and moderating discussions.',
+  'card.ryze': 'Administrator of the esports team. Complete overhaul of their Discord server, organisation structure and day-to-day management.',
+  'card.smg3': 'Moderator of a mostly English-speaking community. Handling multilingual conversations and keeping the space healthy for everyone.',
+  'card.twitch': 'Moderator for several Twitch streamers. Running the chat, handling interactions and keeping a positive atmosphere during streams.',
+  'card.twitch.title': 'Twitch streamers',
+  'tag.members': '<span class="wazalis-count">530</span>+ members',
+  'tag.community': 'Community',
+  'tag.project': 'Project',
+  'tag.moderation': 'Moderation',
+  'tag.esport': 'Esports',
+  'tag.overhaul': 'Server overhaul',
+  'tag.english': 'English-speaking',
+  'contact.title': "Got a project? <em>Let's talk.</em>",
+  'contact.text': 'The best way to reach me is Discord.',
+  'copy.title': 'Copy',
+  'copy.aria': 'Copy Discord username',
+};
+
+(function () {
+  const btn = document.getElementById('lang-toggle');
+  // [attribut de repérage, attribut traduit] ; null = contenu de l'élément
+  const KINDS = [['data-i18n', null], ['data-i18n-aria', 'aria-label'], ['data-i18n-title', 'title'], ['data-i18n-content', 'content']];
+  const FR = {}; // textes français d'origine, relevés une fois (cartes copiées du carrousel comprises)
+  KINDS.forEach(([mark, attr]) => document.querySelectorAll('[' + mark + ']').forEach(el => {
+    const id = mark + ':' + el.getAttribute(mark);
+    if (!(id in FR)) FR[id] = attr ? el.getAttribute(attr) : el.innerHTML;
+  }));
+
+  function apply(next) {
+    lang = next;
+    KINDS.forEach(([mark, attr]) => document.querySelectorAll('[' + mark + ']').forEach(el => {
+      const key = el.getAttribute(mark);
+      const value = lang === 'en' ? EN[key] : FR[mark + ':' + key];
+      if (value === undefined) return;
+      if (attr) el.setAttribute(attr, value);
+      else el.innerHTML = value;
+    }));
+    document.documentElement.lang = lang;
+    if (btn) {
+      const other = lang === 'en' ? 'fr' : 'en';
+      // Texte visible « EN » / « FR », complété pour les lecteurs d'écran (nom lisible à la voix)
+      const code = document.createTextNode(other.toUpperCase());
+      const full = document.createElement('span');
+      full.className = 'sr-only';
+      full.textContent = other === 'en' ? ' (English)' : ' (Français)';
+      btn.replaceChildren(code, full);
+      btn.setAttribute('lang', other);
+    }
+    langHooks.forEach(fn => fn());
+  }
+  function save(l) { try { localStorage.setItem('lang', l); } catch (e) { /* stockage indisponible */ } }
+
+  let start = new URLSearchParams(location.search).get('lang');
+  if (start === 'fr' || start === 'en') save(start);
+  else { try { start = localStorage.getItem('lang'); } catch (e) { start = null; } }
+  if (start === 'en') apply('en');
+
+  if (btn) btn.addEventListener('click', () => {
+    const next = lang === 'en' ? 'fr' : 'en';
+    save(next);
+    apply(next);
+  });
 })();
 
 // ── Flèches du carrousel ────────────────────────
@@ -87,13 +187,21 @@ const CONFIG = {
 
   prev.addEventListener('click', () => go(-1));
   next.addEventListener('click', () => go(1));
+  // Liste au clavier : ← et → passent d'une carte à l'autre
+  track.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    go(e.key === 'ArrowRight' ? 1 : -1);
+  });
 
-  // Pause tant que la souris est sur les flèches, ou qu'elles ont le focus clavier
+  // Pause tant que la souris est sur les flèches, ou qu'elles (ou la liste) ont le focus clavier
   const controls = prev.parentElement;
   const update = () => section.classList.toggle('carousel-hold',
-    controls.matches(':hover') || !!controls.querySelector(':focus-visible'));
-  ['mouseenter', 'mouseleave', 'focusin', 'focusout'].forEach(ev =>
-    controls.addEventListener(ev, () => setTimeout(update)));
+    controls.matches(':hover') || !!controls.querySelector(':focus-visible') || track.matches(':focus-visible'));
+  ['mouseenter', 'mouseleave', 'focusin', 'focusout'].forEach(ev => {
+    controls.addEventListener(ev, () => setTimeout(update));
+    track.addEventListener(ev, () => setTimeout(update));
+  });
 })();
 
 // ── Points du carrousel (défilement manuel) ─────
@@ -109,11 +217,16 @@ const CONFIG = {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'carousel-dot';
-    b.setAttribute('aria-label', 'Projet ' + (i + 1) + ' : ' + card.querySelector('.card-title').textContent);
     b.addEventListener('click', () => track.scrollTo({ left: i * step(), behavior: 'smooth' }));
     box.appendChild(b);
     return b;
   });
+  function label() {
+    dots.forEach((b, i) => b.setAttribute('aria-label',
+      tr('Projet ', 'Project ') + (i + 1) + tr(' : ', ': ') + cards[i].querySelector('.card-title').textContent));
+  }
+  label();
+  langHooks.push(label);
   let ticking = false;
   function update() {
     ticking = false;
@@ -197,10 +310,15 @@ window.addEventListener('scroll', () => {
     menu.classList.toggle('open', open);
     document.body.style.overflow = open ? 'hidden' : '';
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    label();
     s1.style.transform = open ? 'translateY(6.5px) rotate(45deg)' : '';
     s2.style.transform = open ? 'translateY(-6.5px) rotate(-45deg)' : '';
   }
+  function label() {
+    toggle.setAttribute('aria-label', open ? tr('Fermer le menu', 'Close menu') : tr('Ouvrir le menu', 'Open menu'));
+  }
+  label();
+  langHooks.push(label);
   toggle.addEventListener('click', () => setOpen(!open));
   document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', e => {
@@ -213,7 +331,7 @@ function copyDiscord(btn) {
   const pseudo = 'yoyote';
   const toast  = document.getElementById('copy-toast');
   function show(ok) {
-    toast.textContent = ok ? 'Copié !' : 'Copie impossible — pseudo : ' + pseudo;
+    toast.textContent = ok ? tr('Copié !', 'Copied!') : tr('Copie impossible — pseudo : ', "Couldn't copy — username: ") + pseudo;
     toast.classList.toggle('error', !ok);
     toast.classList.add('show');
     btn.style.color = ok ? 'var(--acc)' : '';
@@ -269,47 +387,95 @@ document.getElementById('copy-btn').addEventListener('click', e => copyDiscord(e
     .then(d => {
       const n = d.approximate_member_count;
       if (!n) return;
-      const shown = n >= 100 ? Math.floor(n / 10) * 10 : n; // arrondi à la dizaine, suivi du « + »
-      document.querySelectorAll('.wazalis-count').forEach(el => { el.textContent = shown; });
+      shown = n >= 100 ? Math.floor(n / 10) * 10 : n; // arrondi à la dizaine, suivi du « + »
+      show();
     })
     .catch(() => {});
+  let shown = null;
+  function show() {
+    if (shown !== null) document.querySelectorAll('.wazalis-count').forEach(el => { el.textContent = shown; });
+  }
+  langHooks.push(show); // le changement de langue réécrit les textes qui contiennent le chiffre
 })();
 
-// ── Statut Discord (Lanyard) ────────────────────
+// ── Discord en direct (Lanyard) ─────────────────
+// Statut, photo de profil et morceau Spotify en cours. Tout ce qui vient de l'API est inséré
+// avec textContent ou dans des attributs vérifiés : rien n'est interprété comme du HTML.
 (function () {
-  const el = document.getElementById('discord-status');
-  if (!CONFIG.discordUserId || !el) return;
-  const LABELS = { online: 'En ligne', idle: 'Absent', offline: 'Hors ligne' };
-  const VERBS  = { 0: 'Joue à ', 1: 'En live : ', 2: 'Écoute ', 3: 'Regarde ' };
+  const status  = document.getElementById('discord-status');
+  const spotify = document.getElementById('discord-spotify');
+  const icon    = document.getElementById('contact-icon');
+  if (!CONFIG.discordUserId || !status) return;
+  const VERBS = { 0: ['Joue à ', 'Playing '], 1: ['En live : ', 'Streaming '], 2: ['Écoute ', 'Listening to '], 3: ['Regarde ', 'Watching '] };
+  let data = null;
+
+  function render() {
+    if (!data) return;
+    // « Ne pas déranger » sert juste à couper les notifications : on l'affiche comme « En ligne »
+    const raw = data.discord_status === 'dnd' ? 'online' : data.discord_status;
+    const state = ['online', 'idle', 'offline'].includes(raw) ? raw : 'offline';
+    const labels = { online: tr('En ligne', 'Online'), idle: tr('Absent', 'Away'), offline: tr('Hors ligne', 'Offline') };
+    // Spotify a son propre bloc : on ne le répète pas dans le statut
+    const act = (data.activities || []).find(a => a.type in VERBS && !(a.type === 2 && data.listening_to_spotify));
+    let text = labels[state];
+    if (state !== 'offline' && act && act.name) text += ' · ' + tr(...VERBS[act.type]) + act.name;
+    status.textContent = text;
+    status.dataset.status = state;
+    status.hidden = false;
+    renderSpotify();
+  }
+
+  function renderSpotify() {
+    const sp = data.listening_to_spotify && data.spotify;
+    if (!spotify) return;
+    if (!sp || !sp.song) { spotify.hidden = true; spotify.textContent = ''; return; }
+    spotify.textContent = '';
+    if (typeof sp.album_art_url === 'string' && sp.album_art_url.startsWith('https://i.scdn.co/')) {
+      const img = document.createElement('img');
+      img.src = sp.album_art_url;
+      img.alt = '';
+      img.width = img.height = 36;
+      img.className = 'spotify-art';
+      spotify.appendChild(img);
+    }
+    const txt = document.createElement('div');
+    txt.className = 'spotify-text';
+    const lbl = document.createElement('span');
+    lbl.className = 'spotify-label';
+    lbl.textContent = tr('Écoute sur Spotify', 'Listening on Spotify');
+    const song = document.createElement('span');
+    song.className = 'spotify-song';
+    song.textContent = sp.song + (sp.artist ? ' — ' + sp.artist.replace(/;/g, ',') : '');
+    txt.append(lbl, song);
+    spotify.appendChild(txt);
+    spotify.hidden = false;
+  }
+
+  function renderAvatar() {
+    const u = data.discord_user || {};
+    if (!icon || !/^\d+$/.test(u.id || '') || !/^(a_)?[0-9a-f]+$/.test(u.avatar || '')) return;
+    const url = 'https://cdn.discordapp.com/avatars/' + u.id + '/' + u.avatar + '.webp?size=128';
+    let img = icon.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      img.alt = '';
+      img.width = img.height = 42;
+      img.addEventListener('error', () => { img.remove(); icon.classList.remove('has-avatar'); });
+      icon.prepend(img);
+    }
+    if (img.getAttribute('src') !== url) img.src = url;
+    icon.classList.add('has-avatar');
+  }
+
   function load() {
     fetch('https://api.lanyard.rest/v1/users/' + encodeURIComponent(CONFIG.discordUserId))
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(({ data }) => {
-        // « Ne pas déranger » sert juste à couper les notifications : on l'affiche comme « En ligne »
-        const raw = data.discord_status === 'dnd' ? 'online' : data.discord_status;
-        const status = raw in LABELS ? raw : 'offline';
-        const act = (data.activities || []).find(a => a.type in VERBS);
-        let text = LABELS[status];
-        if (status !== 'offline' && act && act.name) text += ' · ' + VERBS[act.type] + act.name;
-        el.textContent = text; // textContent : rien de ce qui vient de l'API n'est interprété comme du HTML
-        el.dataset.status = status;
-        el.hidden = false;
-      })
+      .then(json => { data = json.data; render(); renderAvatar(); })
       .catch(() => {});
   }
+  langHooks.push(render);
   load();
-  setInterval(() => { if (!document.hidden) load(); }, 60000);
-})();
-
-// ── Statistiques de visite (GoatCounter) ────────
-// Sans cookie ; ignoré si le visiteur a activé « Ne pas me pister »
-(function () {
-  const site = CONFIG.goatcounter;
-  if (!site || !/^[a-z0-9-]+$/.test(site) || navigator.doNotTrack === '1') return;
-  const q = new URLSearchParams({
-    p: location.pathname, t: document.title, r: document.referrer, s: screen.width, rnd: Math.random(),
-  });
-  new Image().src = 'https://' + site + '.goatcounter.com/count?' + q;
+  setInterval(() => { if (!document.hidden) load(); }, 30000);
 })();
 
 // ── Easter egg ──────────────────────────────────
@@ -333,7 +499,7 @@ document.getElementById('copy-btn').addEventListener('click', e => copyDiscord(e
     const t = document.createElement('div');
     t.className = 'secret-toast';
     t.setAttribute('role', 'status');
-    t.textContent = 'Code secret trouvé. Bien joué !';
+    t.textContent = tr('Code secret trouvé. Bien joué !', 'Secret code found. Nice one!');
     document.body.appendChild(t);
     requestAnimationFrame(() => t.classList.add('show'));
     setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 2600);

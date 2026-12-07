@@ -2,11 +2,11 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self'; font-src 'self'; img-src 'self' https://*.goatcounter.com; connect-src https://discord.com https://api.lanyard.rest; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self'; font-src 'self'; img-src 'self' https://cdn.discordapp.com https://i.scdn.co; connect-src https://discord.com https://api.lanyard.rest; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yoyote</title>
-  <meta name="description" content="Yoyote — Fondateur de projets Discord et membre du staff (administration, modération) sur plusieurs communautés." />
+  <meta name="description" data-i18n-content="meta.desc" content="Yoyote — Fondateur de projets Discord et membre du staff (administration, modération) sur plusieurs communautés." />
   <meta name="theme-color" content="#0a0a0a" />
   <link rel="canonical" href="https://yoyote07.github.io/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -38,6 +38,8 @@
 </head>
 <body>
 
+  <a href="#main" class="skip-link" data-i18n="skip">Aller au contenu</a>
+
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <div class="bg-lights" aria-hidden="true">
@@ -50,50 +52,53 @@
     <div class="nav-inner">
       <a href="#" class="nav-logo">Yoyote<span class="dot-acc">.</span></a>
       <ul class="nav-links">
-        <li><a href="#about" data-section="about">À propos</a></li>
-        <li><a href="#projects" data-section="projects">Projets</a></li>
+        <li><a href="#about" data-section="about" data-i18n="nav.about">À propos</a></li>
+        <li><a href="#projects" data-section="projects" data-i18n="nav.projects">Projets</a></li>
         <li><a href="#contact" data-section="contact">Contact</a></li>
       </ul>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span></span><span></span>
-      </button>
+      <div class="nav-actions">
+        <button type="button" class="lang-toggle" id="lang-toggle" lang="en">EN<span class="sr-only"> (English)</span></button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
 
   <div class="mobile-menu" id="mobile-menu">
     <ul>
-      <li><a href="#about" class="mobile-link">À propos</a></li>
-      <li><a href="#projects" class="mobile-link">Projets</a></li>
+      <li><a href="#about" class="mobile-link" data-i18n="nav.about">À propos</a></li>
+      <li><a href="#projects" class="mobile-link" data-i18n="nav.projects">Projets</a></li>
       <li><a href="#contact" class="mobile-link">Contact</a></li>
     </ul>
   </div>
 
-  <main>
+  <main id="main" tabindex="-1">
 
     <section class="hero" id="hero">
       <div class="hero-inner">
         <div class="hero-badge fade-hero">
           <span class="badge-dot"></span>
-          Disponible pour collaborer
+          <span data-i18n="hero.badge">Disponible pour collaborer</span>
         </div>
         <h1 class="hero-title fade-hero">
           <span class="sr-only">Yoyote</span><span id="typed-name" aria-hidden="true">Yoyote</span><span class="blink" id="blink" aria-hidden="true">|</span>
         </h1>
-        <p class="hero-sub fade-hero">
+        <p class="hero-sub fade-hero" data-i18n="hero.sub">
           Fondateur <span class="sep">·</span> Staff sur des projets Discord
         </p>
-        <p class="hero-desc fade-hero">
+        <p class="hero-desc fade-hero" data-i18n="hero.desc">
           Je crée, structure et anime des communautés Discord.<br class="br-d" />
           De la conception du serveur à la gestion quotidienne des membres.
         </p>
         <div class="hero-actions fade-hero">
-          <a href="#projects" class="btn btn-primary">Mes projets</a>
-          <a href="#contact" class="btn btn-outline">Me contacter</a>
+          <a href="#projects" class="btn btn-primary" data-i18n="hero.cta.projects">Mes projets</a>
+          <a href="#contact" class="btn btn-outline" data-i18n="hero.cta.contact">Me contacter</a>
         </div>
         <div class="hero-tags fade-hero">
-          <span>Fondateur</span>
+          <span data-i18n="role.founder">Fondateur</span>
           <span>Administration</span>
-          <span>Modération</span>
+          <span data-i18n="tag.moderation">Modération</span>
           <span>Community</span>
           <span>Twitch</span>
         </div>
@@ -102,36 +107,36 @@
 
     <section class="section" id="about">
       <div class="container">
-        <p class="label fade-up">À propos</p>
+        <p class="label fade-up" data-i18n="nav.about">À propos</p>
         <div class="about-grid">
           <div class="fade-up">
-            <h2 class="section-title">Des communautés bâties pour <em>durer</em>.</h2>
-            <p class="body-text">
+            <h2 class="section-title" data-i18n="about.title">Des communautés bâties pour <em>durer</em>.</h2>
+            <p class="body-text" data-i18n="about.p1">
               Je m'investis dans l'univers Discord depuis plusieurs années — en fondant mes propres serveurs,
               en intégrant des équipes existantes en tant qu'admin ou modérateur, et en accompagnant
               des streameurs dans la gestion de leur communauté Twitch.
             </p>
-            <p class="body-text">
+            <p class="body-text" data-i18n="about.p2">
               Mon approche : mettre l'humain au centre. Une bonne communauté, ça se ressent dès le premier message.
             </p>
-            <a href="#contact" class="link-arrow">Travailler ensemble →</a>
+            <a href="#contact" class="link-arrow" data-i18n="about.cta">Travailler ensemble →</a>
           </div>
           <div class="stats-grid fade-up">
             <div class="stat">
               <div class="stat-val">6<span class="acc">+</span></div>
-              <div class="stat-lbl">Communautés actives</div>
+              <div class="stat-lbl" data-i18n="stat.communities">Communautés actives</div>
             </div>
             <div class="stat">
               <div class="stat-val"><span class="wazalis-count">530</span><span class="acc">+</span></div>
-              <div class="stat-lbl">Membres sur Wazalis</div>
+              <div class="stat-lbl" data-i18n="stat.members">Membres sur Wazalis</div>
             </div>
             <div class="stat">
               <div class="stat-val">2</div>
-              <div class="stat-lbl">Projets fondés</div>
+              <div class="stat-lbl" data-i18n="stat.founded">Projets fondés</div>
             </div>
             <div class="stat">
               <div class="stat-val">∞</div>
-              <div class="stat-lbl">Tickets traités</div>
+              <div class="stat-lbl" data-i18n="stat.tickets">Tickets traités</div>
             </div>
           </div>
         </div>
@@ -140,87 +145,87 @@
 
     <section class="section" id="projects">
       <div class="container">
-        <p class="label fade-up">Projets</p>
+        <p class="label fade-up" data-i18n="nav.projects">Projets</p>
         <div class="projects-head">
-          <h2 class="section-title fade-up">Ce sur quoi je <em>travaille</em>.</h2>
+          <h2 class="section-title fade-up" data-i18n="projects.title">Ce sur quoi je <em>travaille</em>.</h2>
           <div class="carousel-controls fade-up">
-            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Projet précédent" aria-controls="carousel-track">
+            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Projet précédent" data-i18n-aria="carousel.prev" aria-controls="carousel-track">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
-            <button type="button" class="carousel-btn" id="carousel-next" aria-label="Projet suivant" aria-controls="carousel-track">
+            <button type="button" class="carousel-btn" id="carousel-next" aria-label="Projet suivant" data-i18n-aria="carousel.next" aria-controls="carousel-track">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           </div>
         </div>
         <div class="carousel-wrap fade-up">
-          <div class="carousel-track" id="carousel-track">
+          <section class="carousel-track" id="carousel-track" tabindex="0" aria-label="Liste des projets" data-i18n-aria="carousel.list">
             <!-- Icônes des cartes : Lucide (lucide.dev), licence ISC -->
             <div class="carousel-inner" id="carousel-inner">
 
               <article class="card">
                 <div class="card-top">
                   <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /><path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /><path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /></svg></span>
-                  <span class="role-badge role-founder">Fondateur</span>
+                  <span class="role-badge role-founder" data-i18n="role.founder">Fondateur</span>
                 </div>
                 <h3 class="card-title">Wazalis</h3>
-                <p class="card-desc">Serveur communautaire chill que j'ai créé de zéro. <span class="wazalis-count">530</span>+ membres, une ambiance bienveillante et un espace où chacun trouve sa place.</p>
-                <div class="card-tags"><span>Discord</span><span><span class="wazalis-count">530</span>+ membres</span><span>Communauté</span></div>
+                <p class="card-desc" data-i18n="card.wazalis">Serveur communautaire chill que j'ai créé de zéro. <span class="wazalis-count">530</span>+ membres, une ambiance bienveillante et un espace où chacun trouve sa place.</p>
+                <div class="card-tags"><span>Discord</span><span data-i18n="tag.members"><span class="wazalis-count">530</span>+ membres</span><span data-i18n="tag.community">Communauté</span></div>
               </article>
 
               <article class="card">
                 <div class="card-top">
                   <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></span>
-                  <span class="role-badge role-founder">Fondateur</span>
+                  <span class="role-badge role-founder" data-i18n="role.founder">Fondateur</span>
                 </div>
                 <h3 class="card-title">Nexy</h3>
-                <p class="card-desc">Projet que j'ai fondé. Je pilote la communication avec les utilisateurs, les retours et l'image du projet auprès de la communauté.</p>
-                <div class="card-tags"><span>Communication</span><span>Community</span><span>Projet</span></div>
+                <p class="card-desc" data-i18n="card.nexy">Projet que j'ai fondé. Je pilote la communication avec les utilisateurs, les retours et l'image du projet auprès de la communauté.</p>
+                <div class="card-tags"><span>Communication</span><span>Community</span><span data-i18n="tag.project">Projet</span></div>
               </article>
 
               <article class="card">
                 <div class="card-top">
                   <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg></span>
-                  <span class="role-badge role-staff">Modérateur · Support</span>
+                  <span class="role-badge role-staff" data-i18n="role.modsupport">Modérateur · Support</span>
                 </div>
                 <h3 class="card-title">LSPD:FR Hub</h3>
-                <p class="card-desc">Staff au sein d'une communauté dédiée au mod LSPDFR sur GTA V. Gestion des tickets de support et modération des échanges.</p>
-                <div class="card-tags"><span>Support</span><span>Modération</span><span>LSPDFR</span></div>
+                <p class="card-desc" data-i18n="card.lspdfr">Staff au sein d'une communauté dédiée au mod LSPDFR sur GTA V. Gestion des tickets de support et modération des échanges.</p>
+                <div class="card-tags"><span>Support</span><span data-i18n="tag.moderation">Modération</span><span>LSPDFR</span></div>
               </article>
 
               <article class="card">
                 <div class="card-top">
                   <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg></span>
-                  <span class="role-badge role-admin">Administrateur</span>
+                  <span class="role-badge role-admin" data-i18n="role.admin">Administrateur</span>
                 </div>
                 <h3 class="card-title">Ryze Esport</h3>
-                <p class="card-desc">Administrateur de la team esport. Refonte complète de leur serveur Discord, structuration de l'organisation et gestion quotidienne.</p>
-                <div class="card-tags"><span>Esport</span><span>Admin</span><span>Refonte serveur</span></div>
+                <p class="card-desc" data-i18n="card.ryze">Administrateur de la team esport. Refonte complète de leur serveur Discord, structuration de l'organisation et gestion quotidienne.</p>
+                <div class="card-tags"><span data-i18n="tag.esport">Esport</span><span>Admin</span><span data-i18n="tag.overhaul">Refonte serveur</span></div>
               </article>
 
               <article class="card">
                 <div class="card-top">
                   <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg></span>
-                  <span class="role-badge role-staff">Modérateur</span>
+                  <span class="role-badge role-staff" data-i18n="role.mod">Modérateur</span>
                 </div>
                 <h3 class="card-title">SMG3</h3>
-                <p class="card-desc">Modérateur d'une communauté majoritairement anglophone. Gestion multilingue des échanges et maintien d'un espace sain pour tous.</p>
-                <div class="card-tags"><span>Anglophone</span><span>Modération</span><span>International</span></div>
+                <p class="card-desc" data-i18n="card.smg3">Modérateur d'une communauté majoritairement anglophone. Gestion multilingue des échanges et maintien d'un espace sain pour tous.</p>
+                <div class="card-tags"><span data-i18n="tag.english">Anglophone</span><span data-i18n="tag.moderation">Modération</span><span>International</span></div>
               </article>
 
               <article class="card">
                 <div class="card-top">
                   <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></svg></span>
-                  <span class="role-badge role-staff">Modérateur</span>
+                  <span class="role-badge role-staff" data-i18n="role.mod">Modérateur</span>
                 </div>
-                <h3 class="card-title">Streameurs Twitch</h3>
-                <p class="card-desc">Modérateur chez plusieurs streameurs Twitch. Animation du chat, gestion des interactions et maintien d'une atmosphère positive en live.</p>
-                <div class="card-tags"><span>Twitch</span><span>Live</span><span>Modération</span></div>
+                <h3 class="card-title" data-i18n="card.twitch.title">Streameurs Twitch</h3>
+                <p class="card-desc" data-i18n="card.twitch">Modérateur chez plusieurs streameurs Twitch. Animation du chat, gestion des interactions et maintien d'une atmosphère positive en live.</p>
+                <div class="card-tags"><span>Twitch</span><span>Live</span><span data-i18n="tag.moderation">Modération</span></div>
               </article>
 
             </div>
-          </div>
+          </section>
         </div>
-        <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Choisir un projet"></div>
+        <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Choisir un projet" data-i18n-aria="carousel.dots"></div>
       </div>
     </section>
 
@@ -228,20 +233,21 @@
       <div class="container">
         <p class="label fade-up">Contact</p>
         <div class="contact-wrap">
-          <h2 class="section-title fade-up">Un projet ? <em>Parlons-en.</em></h2>
-          <p class="body-text fade-up">La meilleure façon de me joindre, c'est Discord.</p>
+          <h2 class="section-title fade-up" data-i18n="contact.title">Un projet ? <em>Parlons-en.</em></h2>
+          <p class="body-text fade-up" data-i18n="contact.text">La meilleure façon de me joindre, c'est Discord.</p>
           <div class="contact-card fade-up">
-            <div class="contact-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+            <div class="contact-icon" id="contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
             </div>
             <div class="contact-info">
               <div class="contact-label">Discord</div>
               <div class="contact-value">yoyote</div>
               <div class="contact-status" id="discord-status" hidden></div>
+              <div class="contact-spotify" id="discord-spotify" hidden></div>
             </div>
             <span class="copy-toast" id="copy-toast" role="status" aria-live="polite"></span>
-            <button type="button" class="copy-btn" id="copy-btn" title="Copier" aria-label="Copier le pseudo Discord">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            <button type="button" class="copy-btn" id="copy-btn" title="Copier" aria-label="Copier le pseudo Discord" data-i18n-title="copy.title" data-i18n-aria="copy.aria">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
             </button>
           </div>
         </div>
