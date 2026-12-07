@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page introuvable — Yoyote</title>
@@ -31,9 +31,10 @@
   <main>
     <section class="hero">
       <div class="hero-inner">
-        <div class="hero-badge fade-hero">
-          <span class="badge-dot"></span>
-          Erreur 404
+        <div class="err-404 fade-hero" id="err-404">
+          <span class="err-fallback" aria-hidden="true">404</span>
+          <canvas id="err-canvas" aria-hidden="true"></canvas>
+          <p class="err-hint" id="err-hint" aria-hidden="true"></p>
         </div>
         <h1 class="hero-title fade-hero">Page introuvable<span class="dot-acc">.</span></h1>
         <p class="hero-desc fade-hero">
@@ -47,5 +48,6 @@
     </section>
   </main>
 
+  <script src="/404.js"></script>
 </body>
 </html>
