@@ -256,7 +256,7 @@ main, .section, .hero { background: transparent; }
 .card-title { font-size: 1rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text); margin-bottom: .55rem; }
 .card-desc  { font-size: .875rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.2rem; }
 .card-tags  { display: flex; flex-wrap: wrap; gap: .35rem; }
-.card-tags span { font-size: .68rem; font-weight: 500; color: var(--muted); background: rgba(255,255,255,.03); border: 1px solid var(--border); padding: .18rem .55rem; border-radius: 4px; }
+.card-tags > span { font-size: .68rem; font-weight: 500; color: var(--muted); background: rgba(255,255,255,.03); border: 1px solid var(--border); padding: .18rem .55rem; border-radius: 4px; }
 
 /* ── CONTACT ── */
 .section-contact { min-height: 55vh; display: flex; align-items: center; }
