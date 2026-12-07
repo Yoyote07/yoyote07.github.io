@@ -1,3 +1,13 @@
+/* ── POLICE ── */
+/* Inter hébergée sur le site (licence : fonts/LICENSE-Inter.txt) : aucune requête vers Google */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/inter-latin.woff2') format('woff2');
+}
+
 /* ── RESET ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -307,6 +317,18 @@ main, .section, .hero { background: transparent; }
   .footer-inner { flex-direction:column; text-align:center; }
   .section-title { font-size:clamp(1.6rem,7vw,2rem); }
 }
+
+/* ── PAGE 404 ── */
+.err-404 { width: min(560px, 100%); margin-bottom: 1.5rem; }
+.err-404 { position: relative; }
+.err-404 canvas { display: none; width: 100%; touch-action: pan-y; position: relative; z-index: 1; }
+.err-404.live canvas { display: block; }
+.err-404.live .err-fallback { display: none; }
+.err-fallback {
+  display: block; font-size: clamp(6rem, 24vw, 12rem); font-weight: 800;
+  letter-spacing: -0.06em; line-height: 1; color: var(--text);
+}
+.err-hint { position: relative; z-index: 2; font-size: .78rem; color: var(--muted); min-height: 1.2em; margin-top: .4rem; }
 
 /* ── CAROUSEL ── */
 .carousel-wrap {
