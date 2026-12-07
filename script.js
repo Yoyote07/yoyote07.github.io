@@ -279,13 +279,15 @@ document.getElementById('copy-btn').addEventListener('click', e => copyDiscord(e
 (function () {
   const el = document.getElementById('discord-status');
   if (!CONFIG.discordUserId || !el) return;
-  const LABELS = { online: 'En ligne', idle: 'Absent', dnd: 'Ne pas déranger', offline: 'Hors ligne' };
+  const LABELS = { online: 'En ligne', idle: 'Absent', offline: 'Hors ligne' };
   const VERBS  = { 0: 'Joue à ', 1: 'En live : ', 2: 'Écoute ', 3: 'Regarde ' };
   function load() {
     fetch('https://api.lanyard.rest/v1/users/' + encodeURIComponent(CONFIG.discordUserId))
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(({ data }) => {
-        const status = data.discord_status in LABELS ? data.discord_status : 'offline';
+        // « Ne pas déranger » sert juste à couper les notifications : on l'affiche comme « En ligne »
+        const raw = data.discord_status === 'dnd' ? 'online' : data.discord_status;
+        const status = raw in LABELS ? raw : 'offline';
         const act = (data.activities || []).find(a => a.type in VERBS);
         let text = LABELS[status];
         if (status !== 'offline' && act && act.name) text += ' · ' + VERBS[act.type] + act.name;

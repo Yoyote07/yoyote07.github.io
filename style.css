@@ -337,7 +337,6 @@ main, .section, .hero { background: transparent; }
 .contact-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6b7280; flex-shrink: 0; }
 .contact-status[data-status="online"]::before { background: #22c55e; }
 .contact-status[data-status="idle"]::before   { background: #eab308; }
-.contact-status[data-status="dnd"]::before    { background: #ef4444; }
 
 /* ── EASTER EGG ── */
 .confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 200; pointer-events: none; }
