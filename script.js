@@ -45,7 +45,7 @@ const langHooks = []; // rappelées après chaque changement de langue
 
 // Textes anglais (HTML écrit ici, jamais venu de l'extérieur)
 const EN = {
-  'meta.desc': 'Yoyote — Discord project founder and staff member (administration, moderation) across several communities.',
+  'meta.desc': 'Yoyote, Discord project founder and staff member (administration, moderation) across several communities.',
   'nav.about': 'About',
   'nav.projects': 'Projects',
   'hero.badge': 'Available for collaboration',
@@ -54,7 +54,7 @@ const EN = {
   'hero.cta.projects': 'My projects',
   'hero.cta.contact': 'Contact me',
   'about.title': 'Communities built to <em>last</em>.',
-  'about.p1': "I've been involved in the Discord world for several years — founding my own servers, joining existing teams as an admin or moderator, and helping streamers manage their Twitch communities.",
+  'about.p1': "I've been involved in the Discord world for several years: founding my own servers, joining existing teams as an admin or moderator, and helping streamers manage their Twitch communities.",
   'about.p2': 'My approach: put people first. You can feel a good community from the very first message.',
   'about.cta': "Let's work together →",
   'stat.communities': 'Active communities',
@@ -367,7 +367,7 @@ function copyDiscord(btn) {
   const pseudo = 'yoyote';
   const toast  = document.getElementById('copy-toast');
   function show(ok) {
-    toast.textContent = ok ? tr('Copié !', 'Copied!') : tr('Copie impossible — pseudo : ', "Couldn't copy — username: ") + pseudo;
+    toast.textContent = ok ? tr('Copié !', 'Copied!') : tr('Copie impossible. Pseudo : ', "Couldn't copy. Username: ") + pseudo;
     toast.classList.toggle('error', !ok);
     toast.classList.add('show');
     btn.style.color = ok ? 'var(--acc)' : '';
@@ -485,7 +485,7 @@ document.getElementById('copy-btn').addEventListener('click', e => copyDiscord(e
     lbl.textContent = tr('Écoute sur Spotify', 'Listening on Spotify');
     const song = document.createElement('span');
     song.className = 'spotify-song';
-    song.textContent = sp.song + (sp.artist ? ' — ' + sp.artist.replace(/;/g, ',') : '');
+    song.textContent = sp.song + (sp.artist ? ' · ' + sp.artist.replace(/;/g, ',') : '');
     txt.append(lbl, song);
     const ts = sp.timestamps || {};
     if (ts.start > 0 && ts.end > ts.start) {
