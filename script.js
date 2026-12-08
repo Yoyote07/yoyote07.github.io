@@ -102,6 +102,7 @@ const EN = {
   'svc.mod.d': 'A moderation team, rules and processes to keep the space healthy and welcoming.',
   'svc.support': 'Support &amp; tickets',
   'svc.support.d': 'A ticket system and request tracking, so every member gets an answer.',
+  'svc.cta': 'Interested in any of these?',
 };
 
 (function () {

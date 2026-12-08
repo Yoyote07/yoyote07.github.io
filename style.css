@@ -404,7 +404,14 @@ a:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-rad
 .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
 .service .card-icon { margin-bottom: 1.1rem; }
 .service .card-desc { margin-bottom: 0; }
+.services-cta {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 1.5rem;
+  margin-top: 1.2rem; padding: 1.25rem 1.5rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+}
+.services-cta p { color: var(--text); font-weight: 500; }
 @media (max-width:700px) { .services-grid { grid-template-columns: 1fr; } }
+@media (max-width:600px) { .services-cta .btn { width: 100%; justify-content: center; } }
 
 /* ── CAROUSEL ── */
 .carousel-wrap {
