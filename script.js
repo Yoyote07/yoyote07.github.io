@@ -55,6 +55,7 @@ const EN = {
   'hero.cta.contact': 'Contact me',
   'about.title': 'Communities built to <em>last</em>.',
   'about.p1': "I've been involved in the Discord world for several years: founding my own servers, joining existing teams as an admin or moderator, and helping streamers manage their Twitch communities.",
+  'about.job': "Outside of Discord, I'm a systems and network administrator in a work-study programme, which I started right after high school. A job that shares what I enjoy on Discord: keeping things well organised and running smoothly.",
   'about.p2': 'My approach: put people first. You can feel a good community from the very first message.',
   'about.cta': "Let's work together →",
   'stat.communities': 'Active communities',
@@ -368,7 +369,7 @@ function copyDiscord(btn) {
   const pseudo = 'yoyote';
   const toast  = document.getElementById('copy-toast');
   function show(ok) {
-    toast.textContent = ok ? tr('Copié !', 'Copied!') : tr('Copie impossible. Pseudo : ', "Couldn't copy. Username: ") + pseudo;
+    toast.textContent = ok ? tr('Copié\u00a0!', 'Copied!') : tr('Copie impossible. Pseudo\u00a0: ', "Couldn't copy. Username: ") + pseudo;
     toast.classList.toggle('error', !ok);
     toast.classList.add('show');
     btn.style.color = ok ? 'var(--acc)' : '';
@@ -603,7 +604,7 @@ document.getElementById('copy-btn').addEventListener('click', e => copyDiscord(e
     const t = document.createElement('div');
     t.className = 'secret-toast';
     t.setAttribute('role', 'status');
-    t.textContent = tr('Code secret trouvé. Bien joué !', 'Secret code found. Nice one!');
+    t.textContent = tr('Code secret trouvé. Bien joué\u00a0!', 'Secret code found. Nice one!');
     document.body.appendChild(t);
     requestAnimationFrame(() => t.classList.add('show'));
     setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 2600);
