@@ -181,6 +181,7 @@ main, .section, .hero { background: transparent; }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
 .hero-sub { font-size: 1rem; font-weight: 500; color: var(--muted); margin-bottom: 1.25rem; }
+.hero-sub .nw { white-space: nowrap; } /* un titre ne se coupe jamais en deux */
 .sep { color: var(--acc); margin: 0 .3rem; }
 
 .hero-desc { font-size: 1.05rem; color: var(--muted); max-width: 490px; line-height: 1.78; margin-bottom: 2.5rem; }
