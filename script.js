@@ -45,11 +45,12 @@ const langHooks = []; // rappelées après chaque changement de langue
 
 // Textes anglais (HTML écrit ici, jamais venu de l'extérieur)
 const EN = {
-  'meta.desc': 'Yoyote, Discord project founder and staff member (administration, moderation) across several communities.',
+  'meta.desc': 'Yoyote, Discord project founder, staff member (administration, moderation) across several communities and systems and network administrator in a work-study programme.',
   'nav.about': 'About',
   'nav.projects': 'Projects',
   'hero.badge': 'Available for collaboration',
-  'hero.sub': 'Founder <span class="sep">·</span> Staff on Discord projects',
+  'hero.sub': '<span class="nw">Founder</span> <span class="sep">·</span> <span class="nw">Discord staff</span> <span class="sep">·</span> <span class="nw">Systems &amp; network admin</span>',
+  'tag.sysnet': 'Systems &amp; networks',
   'hero.desc': 'I create, structure and run Discord communities.<br class="br-d" /> From designing the server to managing members day to day.',
   'hero.cta.projects': 'My projects',
   'hero.cta.contact': 'Contact me',
