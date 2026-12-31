@@ -538,20 +538,25 @@ document.getElementById('copy-btn').addEventListener('click', e => copyDiscord(e
   }
   setInterval(() => { if (!document.hidden) tick(); }, 1000);
 
+  // Photo de profil : carte Contact et haut de page
+  const heroAvatar = document.getElementById('hero-avatar');
   function renderAvatar() {
     const u = data.discord_user || {};
-    if (!icon || !/^\d+$/.test(u.id || '') || !/^(a_)?[0-9a-f]+$/.test(u.avatar || '')) return;
+    if (!/^\d+$/.test(u.id || '') || !/^(a_)?[0-9a-f]+$/.test(u.avatar || '')) return;
     const url = 'https://cdn.discordapp.com/avatars/' + u.id + '/' + u.avatar + '.webp?size=128';
-    let img = icon.querySelector('img');
-    if (!img) {
-      img = document.createElement('img');
-      img.alt = '';
-      img.width = img.height = 42;
-      img.addEventListener('error', () => { img.remove(); icon.classList.remove('has-avatar'); });
-      icon.prepend(img);
-    }
-    if (img.getAttribute('src') !== url) img.src = url;
-    icon.classList.add('has-avatar');
+    [[icon, 42], [heroAvatar, 64]].forEach(([box, size]) => {
+      if (!box) return;
+      let img = box.querySelector('img');
+      if (!img) {
+        img = document.createElement('img');
+        img.alt = '';
+        img.width = img.height = size;
+        img.addEventListener('error', () => { img.remove(); box.classList.remove('has-avatar'); });
+        box.prepend(img);
+      }
+      if (img.getAttribute('src') !== url) img.src = url;
+      box.classList.add('has-avatar');
+    });
   }
 
   function update(d) {
