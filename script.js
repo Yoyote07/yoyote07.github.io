@@ -282,16 +282,22 @@ const EN = {
   obs.observe(grid);
 })();
 
-// ── Card mouse-glow ─────────────────────────────
-// Suit la souris à l'intérieur de chaque carte et injecte la position en CSS var
+// ── Card mouse-glow + inclinaison ───────────────
+// Suit la souris à l'intérieur de chaque carte : position du halo et inclinaison 3D en CSS var
 (function () {
+  const TILT = 6; // degrés max
   document.querySelectorAll('.card').forEach(card => {
     card.addEventListener('mousemove', e => {
       const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width  * 100).toFixed(1) + '%';
-      const y = ((e.clientY - rect.top)  / rect.height * 100).toFixed(1) + '%';
-      card.style.setProperty('--mx', x);
-      card.style.setProperty('--my', y);
+      const px = (e.clientX - rect.left) / rect.width, py = (e.clientY - rect.top) / rect.height;
+      card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      card.style.setProperty('--ry', ((px - 0.5) * 2 * TILT).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', ((0.5 - py) * 2 * TILT).toFixed(2) + 'deg');
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
     });
   });
 })();
