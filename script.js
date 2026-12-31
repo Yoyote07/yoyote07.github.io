@@ -423,19 +423,31 @@ document.getElementById('copy-btn').addEventListener('click', e => copyDiscord(e
   update();
 })();
 
-// ── Membres de Wazalis en direct ────────────────
-// Compte approximatif fourni par Discord via l'invitation ; en cas d'échec, le chiffre de la page reste
+// ── Wazalis en direct : membres et icône ────────
+// Compte approximatif et icône actuelle fournis par Discord via l'invitation ;
+// en cas d'échec, le chiffre et le logo enregistrés dans la page restent
 (function () {
   if (!CONFIG.wazalisInvite) return;
   fetch('https://discord.com/api/v10/invites/' + encodeURIComponent(CONFIG.wazalisInvite) + '?with_counts=true')
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(d => {
+      showIcon(d.guild);
       const n = d.approximate_member_count;
       if (!n) return;
       shown = n >= 100 ? Math.floor(n / 10) * 10 : n; // arrondi à la dizaine, suivi du « + »
       show();
     })
     .catch(() => {});
+  // L'icône suit celle du serveur (fêtes, refonte…) ; retour au logo du site si l'image ne charge pas
+  function showIcon(g) {
+    if (!g || !/^\d+$/.test(g.id || '') || !/^(a_)?[0-9a-f]+$/.test(g.icon || '')) return;
+    const url = 'https://cdn.discordapp.com/icons/' + g.id + '/' + g.icon + '.webp?size=96';
+    document.querySelectorAll('.card-logo img[src*="logos/wazalis"]').forEach(img => {
+      const fallback = img.getAttribute('src');
+      img.addEventListener('error', () => { img.src = fallback; }, { once: true });
+      img.src = url;
+    });
+  }
   let shown = null;
   function show() {
     if (shown === null) return;
