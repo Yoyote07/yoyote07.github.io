@@ -161,8 +161,18 @@ main, .section, .hero { background: transparent; }
 .fade-hero:nth-child(4) { animation-delay:.58s; }
 .fade-hero:nth-child(5) { animation-delay:.72s; }
 .fade-hero:nth-child(6) { animation-delay:.86s; }
+.fade-hero:nth-child(7) { animation-delay:1s; }
 @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
 
+/* Photo de profil Discord (Lanyard) ; le « Y » réserve la place en attendant */
+.hero-avatar {
+  width: 64px; height: 64px; border-radius: 50%; overflow: hidden; margin-bottom: 1.25rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--acc); font-size: 1.5rem; font-weight: 800;
+}
+.hero-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-avatar.has-avatar span { display: none; }
 .hero-badge {
   display: inline-flex; align-items: center; gap:.5rem;
   font-size: .78rem; font-weight: 500; color: var(--acc);
