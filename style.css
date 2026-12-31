@@ -265,6 +265,9 @@ main, .section, .hero { background: transparent; }
   color: var(--text); transition: color .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
 }
 .card-icon svg { width: 18px; height: 18px; }
+/* Logo du serveur à la place de l'icône */
+.card-logo { overflow: hidden; background: none; }
+.card-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .card:hover .card-icon { color: var(--acc); border-color: rgba(249,115,22,.25); background: var(--acc-dim); }
 
 /* Badge du rôle : orange sur chaque carte, avec une pastille */
